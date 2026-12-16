@@ -1,26 +1,19 @@
 class Solution {
-    int n, m;
-    int t[501][501];
-    int solve(string& w1, string& w2, int i, int j) {
-
-        if(i >= n) return m-j;
-        if(j >= m) return n-i;
-        if(t[i][j]!=-1) return t[i][j];
-        if(w1[i] == w2[j])
-            return t[i][j]= solve(w1, w2, i+1, j+1);
-
-        return t[i][j]= 1 + min({
-            solve(w1, w2, i+1, j),    
-            solve(w1, w2, i, j+1),    
-            solve(w1, w2, i+1, j+1)   
-        });
-    }
-
 public:
-    int minDistance(string w1, string w2) {
-        n = w1.size();
-        m = w2.size();
-        memset(t,-1,sizeof(t));
-        return solve(w1, w2, 0, 0);
+    int minDistance(string word1, string word2) {
+       int n=word1.size(),m=word2.size();
+       vector<vector<int>>dp(n+1,vector<int>(m+1,0));
+       for(int i = 0; i <= n; i++)
+            dp[i][0] = i;
+
+        for(int j = 0; j <= m; j++)
+            dp[0][j] = j;
+       for(int i=1;i<=n;i++){
+        for(int j=1;j<=m;j++){
+            if(word1[i-1]==word2[j-1]) dp[i][j]=dp[i-1][j-1];
+            else dp[i][j]=1+min({dp[i-1][j-1],dp[i-1][j],dp[i][j-1]});
+        }
+       }
+       return dp[n][m];
     }
 };
